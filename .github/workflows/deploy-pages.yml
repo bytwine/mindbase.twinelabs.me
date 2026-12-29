@@ -42,6 +42,15 @@ jobs:
       - name: Add custom domain
         run: printf '%s\n' "$PAGES_CUSTOM_DOMAIN" > dist/CNAME
 
+      - name: Verify production output
+        run: |
+          test -f dist/index.html
+          if grep -q '/src/main.tsx' dist/index.html; then
+            echo "::error::Pages artifact contains uncompiled source entry"
+            exit 1
+          fi
+          grep -Eq 'src="/assets/[^"]+\.js"' dist/index.html
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
@@ -50,7 +59,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: ./dist
 
   deploy:
     environment:
