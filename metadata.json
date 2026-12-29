@@ -1,0 +1,6 @@
+{
+  "name": "mindbase",
+  "description": "Prywatna biblioteka książek z logowaniem i synchronizacją przez Supabase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

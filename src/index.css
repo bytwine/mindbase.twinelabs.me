@@ -1,0 +1,345 @@
+@import "tailwindcss";
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+  html, body, #root {
+    background-color: #030303;
+    color: #ffffff;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    min-height: 100vh;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+}
+
+.app-shell {
+  background-color: #000;
+  color: #fff;
+}
+
+.brand-wordmark {
+  color: #fff;
+  font-family: "Lalezar", sans-serif;
+  font-size: 2.25rem;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  line-height: 1;
+}
+
+.loading-screen {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  background: #000;
+  color: #fff;
+  opacity: 1;
+  transition: opacity 320ms ease, transform 320ms ease;
+}
+
+.loading-screen-exit {
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+}
+
+.loading-screen-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.loading-wordmark {
+  animation: mindbase-wordmark-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.app-enter {
+  animation: mindbase-app-in 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.loading-indicator {
+  display: block;
+  width: 2.5rem;
+  height: 1px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.loading-indicator-bar {
+  display: block;
+  width: 35%;
+  height: 100%;
+  background: #fff;
+  animation: mindbase-loading-sweep 1.05s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes mindbase-wordmark-in {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mindbase-app-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mindbase-loading-sweep {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(420%);
+  }
+}
+
+.minimal-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #fff;
+  border-radius: 9999px;
+  background: #fff;
+  color: #000;
+  font-weight: 600;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.minimal-button:hover {
+  background: #dedede;
+}
+
+.minimal-button:active {
+  transform: scale(0.97);
+}
+
+.ios-material {
+  background: #080808;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.ios-search {
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.guest-sync-banner {
+  border-left: 2px solid rgba(10, 132, 255, 0.7);
+  padding: 0.65rem 0.75rem;
+  background: linear-gradient(90deg, rgba(10, 132, 255, 0.1), transparent 90%);
+  border-radius: 0 0.75rem 0.75rem 0;
+}
+
+.book-count {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.9rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.collection-heading {
+  position: relative;
+  padding-bottom: 0.35rem;
+}
+
+.collection-heading::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 1.5rem;
+  height: 1px;
+  background: #fff;
+  content: "";
+}
+
+.book-row {
+  min-height: 5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  transition: background-color 200ms ease;
+}
+
+.book-row:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.book-grid {
+  display: flex;
+  flex-direction: column;
+}
+
+.ios-library-list {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 1.35rem;
+  background: rgba(28, 28, 30, 0.72);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+}
+
+.book-cover {
+  position: relative;
+  display: flex;
+  width: 2.5rem;
+  height: 3.25rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 0.4rem;
+  background: #050505;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.book-cover::after {
+  position: absolute;
+  right: 0.3rem;
+  bottom: 0.4rem;
+  left: 0.3rem;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.24);
+  content: "";
+}
+
+.floating-add-container {
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Universal scrollbar removal for all WebKit browsers (Chrome, Safari, Opera, Edge, iOS, Android) */
+::-webkit-scrollbar,
+*::-webkit-scrollbar,
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+div::-webkit-scrollbar,
+main::-webkit-scrollbar,
+textarea::-webkit-scrollbar,
+pre::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+  opacity: 0 !important;
+  -webkit-appearance: none !important;
+}
+
+/* Liquid Glass Effects (Pure monochrome, deep refraction, frosted specular highlight) */
+.liquid-glass {
+  background: #080808;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.liquid-glass-subtle {
+  background: #050505;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.liquid-glass-pill {
+  background: #080808;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.liquid-glass-button {
+  background: #fff;
+  color: #000;
+  border: 1px solid #fff;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.liquid-glass-button:hover {
+  background: #dedede;
+}
+
+.liquid-glass-button-primary {
+  background: #fff;
+  color: #000;
+  border: 1px solid #fff;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.liquid-glass-button-primary:hover {
+  background: #dedede;
+}
+
+.liquid-glass-input {
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.liquid-glass-input:focus {
+  border-color: #fff;
+  outline: 1px solid #fff;
+}
+
+.animate-in {
+  animation: mindbase-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.liquid-glass-button,
+.liquid-glass-button-primary {
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease;
+}
+
+.liquid-glass-button:active,
+.liquid-glass-button-primary:active {
+  transform: scale(0.97);
+}
+
+@keyframes mindbase-enter {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
