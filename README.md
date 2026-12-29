@@ -44,7 +44,7 @@ Przed publikacją ustaw w Supabase Auth:
 Workflow `.github/workflows/deploy-pages.yml` buduje i publikuje stronę po `push` do gałęzi `main` albo ręcznie przez GitHub Actions.
 
 1. Utwórz repozytorium GitHub i wypchnij do gałęzi `main` pliki źródłowe. Nie dodawaj `node_modules/`, `dist/` ani plików `.env`.
-2. W repozytorium wybierz **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. Workflow włączy GitHub Pages i skonfiguruje źródło **GitHub Actions**. Jeśli GitHub nie pozwoli na automatyczną konfigurację, wybierz tę opcję ręcznie w **Settings → Pages → Build and deployment → Source**.
 3. W **Settings → Pages → Custom domain** wpisz `mindbase.twinelabs.me`.
 4. W Namecheap, w **Advanced DNS**, dodaj rekord CNAME: host `mindbase`, wartość `bytwine.github.io` (bez nazwy repozytorium).
 5. Workflow zapisze `mindbase.twinelabs.me` do `dist/CNAME` i ustawi ścieżkę zasobów dla własnej domeny.
